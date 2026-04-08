@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Potato Disease Classifier</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <div class="brand-title">Potato Disease Classifier</div>
+            <div class="brand-subtitle">Upload a leaf image and get a prediction</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span id="apiStatusPill" class="pill">API: checking...</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="grid">
+        <section class="panel upload-panel">
+          <h2 class="panel-title">1) Choose an image</h2>
+
+          <div id="dropZone" class="dropzone" tabindex="0" role="button" aria-label="Upload image">
+            <div class="dropzone-inner">
+              <div class="dropzone-title">Drag & drop</div>
+              <div class="dropzone-subtitle">or click to browse</div>
+              <div class="dropzone-meta">Supports: JPG / PNG</div>
+            </div>
+            <input id="fileInput" type="file" accept="image/*" hidden />
+          </div>
+
+          <div class="preview-wrap" aria-live="polite">
+            <img id="previewImg" alt="Preview" />
+            <div id="previewPlaceholder" class="preview-placeholder">No image selected</div>
+          </div>
+
+          <div class="actions">
+            <button id="predictBtn" class="btn primary" type="button" disabled>Predict disease</button>
+            <div id="status" class="status" aria-live="polite"></div>
+          </div>
+
+          <div class="hint">
+            Classes: <strong>Early blight</strong>, <strong>Late blight</strong>, <strong>Healthy</strong>
+          </div>
+        </section>
+
+        <section class="panel result-panel">
+          <h2 class="panel-title">2) Prediction</h2>
+
+          <div class="result-top">
+            <div class="gauge-card">
+              <div id="confidenceGauge" class="gauge" style="--pct: 0; --color: #4dabf7">
+                <div class="gauge-inner">
+                  <div class="gauge-value"><span id="confidence">-</span>%</div>
+                  <div class="gauge-label">Confidence</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="label-card">
+              <div class="label-row">
+                <div id="predictedClass" class="predicted-class">-</div>
+                <span id="predictedBadge" class="badge">-</span>
+              </div>
+              <div id="topHint" class="small">Upload an image to see prediction.</div>
+            </div>
+          </div>
+
+          <h3 class="section-title">Probability distribution</h3>
+          <div id="probabilities" class="probs"></div>
+        </section>
+      </div>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
+
