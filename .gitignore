@@ -48,3 +48,5 @@ pnpm-debug.log*
 # Dataset is large; keep it out of GitHub by default.
 training/PlantVillage/
 
+#ML models
+saved_models/
